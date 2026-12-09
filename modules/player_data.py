@@ -1,24 +1,26 @@
-class Player():
-    def __init__(self, name, score):
-        self.name = name
-        self.score = score
+from __future__ import annotations
+
+from dataclasses import dataclass
 
 
-class Scoreboard():
-    def __init__(self):
-        self.players = {}
+@dataclass
+class Player:
+    name: str
+    score: int = 0
 
-    def add_player(self, name, player):
+
+class Scoreboard:
+    def __init__(self) -> None:
+        self.players: dict[str, Player] = {}
+
+    def add_player(self, name: str, player: Player) -> None:
         self.players[name] = player
 
-    def add_score(self, name, points):
+    def add_score(self, name: str, points: int) -> None:
         self.players[name].score += points
 
-    def get_total_score(self):
-        total_score = 0
-        for name, player in self.players.items():
-            total_score += player.score
-        return total_score
+    def get_total_score(self) -> int:
+        return sum(player.score for player in self.players.values())
 
-    def get_player_score(self, name):
+    def get_player_score(self, name: str) -> int:
         return self.players[name].score
