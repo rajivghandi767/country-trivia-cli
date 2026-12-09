@@ -1,65 +1,79 @@
+from __future__ import annotations
+
+from enum import StrEnum
 import random
 
+from modules.country_data import CountryCapital
 
-def intro():
-    print(f"\nWelcome to Country Trivia!\nA Trivia Game designed and built by Rajiv Wallace.")
-
-
-def exit_trivia():
-    print("\nTo exit the game, press Ctrl^C.\nTo go back to Main Menu, type '0' and press 'Enter'.\n")
+BACK_COMMAND = "0"
 
 
-def go_back(code):
-    if code == "0":
-        return code
+class GameMode(StrEnum):
+    CAPITALS = "1"
+    COUNTRIES = "2"
 
 
-def shuffle_pack(country_data):
-    data = random.sample(country_data, len(country_data))
-    return data
+def intro() -> None:
+    print(
+        "\nWelcome to Country Trivia!\n"
+        "A Trivia Game designed and built by Rajiv Wallace."
+    )
 
 
-def through_pack(pair):
-    pass
+def exit_trivia() -> None:
+    print(
+        "\nTo exit the game, press Ctrl+C.\n"
+        f"To go back to Main Menu, type '{BACK_COMMAND}' and press 'Enter'.\n"
+    )
 
 
-def category():
+def is_back_command(user_input: str) -> bool:
+    return user_input.strip() == BACK_COMMAND
+
+
+def shuffle_pack(country_data: list[CountryCapital]) -> list[CountryCapital]:
+    if not country_data:
+        raise ValueError("Country trivia dataset is empty.")
+    return random.sample(country_data, len(country_data))
+
+
+def select_category() -> GameMode | None:
     prompt = input(
-        f"Main Menu\n\nTo guess capitals, type '1'.\nTo guess countries, type '2'.\n")
+        "Main Menu\n\n"
+        f"To guess capitals, type '{GameMode.CAPITALS}'.\n"
+        f"To guess countries, type '{GameMode.COUNTRIES}'.\n"
+    ).strip()
 
-    if prompt == "1":
-        print(f"\nLet's start guessing capitals!\n")
-        return "1"
-    elif prompt == "2":
-        print(f"\nLet's start guessing countries!\n")
-        return "2"
-    else:
-        print("\nYou must type 1 or 2 to continue!")
+    if prompt == GameMode.CAPITALS:
+        print("\nLet's start guessing capitals!\n")
+        return GameMode.CAPITALS
+    if prompt == GameMode.COUNTRIES:
+        print("\nLet's start guessing countries!\n")
+        return GameMode.COUNTRIES
 
-
-def capital_prompt(shuffled_country_data):
-    capital_answer = input(
-        f"What is the Capital City of {shuffled_country_data[0][0]}?\n")
-    return capital_answer
+    print(f"\nYou must type {GameMode.CAPITALS} or {GameMode.COUNTRIES} to continue!")
+    return None
 
 
-def country_prompt(shuffled_country_data):
-    country_answer = input(
-        f"{shuffled_country_data[0][1]} is the capital city of which country?\n")
-    return country_answer
+def prompt_capital(country: str) -> str:
+    return input(f"What is the Capital City of {country}?\n")
 
 
-def check_answer_for_capital(prompt_answer, country_data):
-    if prompt_answer == country_data[0][1]:
+def prompt_country(capital: str) -> str:
+    return input(f"{capital} is the capital city of which country?\n")
+
+
+def check_capital_answer(user_answer: str, country: str, capital: str) -> bool:
+    if user_answer == capital:
         print("Correct!")
-    else:
-        print(
-            f"Incorrect! The capital city of {country_data[0][0]} is {country_data[0][1]}.")
+        return True
+    print(f"Incorrect! The capital city of {country} is {capital}.")
+    return False
 
 
-def check_answer_for_country(prompt_answer, country_data):
-    if prompt_answer == country_data[0][0]:
+def check_country_answer(user_answer: str, country: str, capital: str) -> bool:
+    if user_answer == country:
         print("Correct!")
-    else:
-        print(
-            f"Incorrect! {country_data[0][1]} is the capital city of {country_data[0][0]}.")
+        return True
+    print(f"Incorrect! {capital} is the capital city of {country}.")
+    return False

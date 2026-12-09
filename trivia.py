@@ -1,36 +1,55 @@
-# Country Trivia Game by Rajiv Wallace
+"""Country Trivia CLI game by Rajiv Wallace."""
 
-from modules.country_data import country_capital_data as ccd
-from modules.player_data import *
-from modules.game_functions import *
+from __future__ import annotations
+
+from modules.country_data import load_country_capital_data
+from modules.game_functions import (
+    GameMode,
+    check_capital_answer,
+    check_country_answer,
+    exit_trivia,
+    intro,
+    is_back_command,
+    prompt_capital,
+    prompt_country,
+    select_category,
+    shuffle_pack,
+)
 
 
-intro()
-exit_trivia()
+def main() -> None:
+    country_capital_data = load_country_capital_data()
+    if not country_capital_data:
+        print("No trivia questions found in the dataset.")
+        return
 
-while True:
+    intro()
+    exit_trivia()
 
-    choice = category()
+    try:
+        while True:
+            choice = select_category()
+            if choice is None:
+                continue
 
-    while True:
+            while True:
+                country, capital = shuffle_pack(country_capital_data)[0]
 
-        new_game_pack = shuffle_pack(ccd)
-        used_game_cards = []
+                if choice is GameMode.CAPITALS:
+                    answer = prompt_capital(country)
+                    if is_back_command(answer):
+                        break
+                    check_capital_answer(answer, country, capital)
+                    exit_trivia()
+                elif choice is GameMode.COUNTRIES:
+                    answer = prompt_country(capital)
+                    if is_back_command(answer):
+                        break
+                    check_country_answer(answer, country, capital)
+                    exit_trivia()
+    except (KeyboardInterrupt, EOFError):
+        print("\nThanks for playing Country Trivia!")
 
-        if choice == "1":
-            capital_answer = capital_prompt(new_game_pack)
-            if go_back(capital_answer):
-                break
-            else:
-                check_answer_for_capital(capital_answer, new_game_pack)
-                exit_trivia()
 
-        elif choice == "2":
-            country_answer = country_prompt(new_game_pack)
-            if go_back(country_answer):
-                break
-            else:
-                check_answer_for_country(country_answer, new_game_pack)
-                exit_trivia()
-        else:
-            break
+if __name__ == "__main__":
+    main()
