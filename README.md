@@ -19,7 +19,7 @@ A fun command-line interface (CLI) trivia game to test your knowledge of world c
 - [⚠️ Archived Project](#️-archived-project)
 - [🛠️ Known Issues](#️-known-issues)
 - [📄 License](#-license)
-- [📬 Contact](#-contact)
+- [📬 Contact](#-lets-connect)
 
 ---
 
@@ -31,7 +31,7 @@ This project was created as a fun way to practice Python fundamentals, file hand
 
 **Tech Stack:**
 
-- **Python 3** (stdlib only — `csv`, `random`)
+- **Python 3.11+** (stdlib only — `csv`, `dataclasses`, `enum`, `pathlib`, `random`)
 
 ---
 
@@ -40,7 +40,7 @@ This project was created as a fun way to practice Python fundamentals, file hand
 - **Two Game Modes:** Guess the capital city or guess the country.
 - **Randomized Questions:** The trivia questions are shuffled for a new experience every time.
 - **Simple CLI:** Easy-to-use and intuitive command-line interface.
-- **Score Tracking:** (As seen in `player_data.py`) The structure is in place to easily add player and score tracking functionality.
+- **Score Tracking:** (As seen in `modules/player_data.py`) The structure is in place to easily add player and score tracking functionality.
 
 ---
 
@@ -50,11 +50,10 @@ Follow these steps to get a local copy up and running.
 
 ### Prerequisites
 
-Make sure you have **Python 3** and **pip** installed on your system. You can check by running:
+Make sure you have **Python 3.11+** installed on your system (no external packages or `pip` required; optionally use `uv` for dev checks). You can check by running:
 
 ```sh
-python --version
-pip --version
+python3 --version
 ```
 
 ### Installation
